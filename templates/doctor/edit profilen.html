@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'doctor/dindex.html' %}
+{% block body %}
+<body>
+<form action="/myapp/edit_profile_post/" method="post" enctype="multipart/form-data"><table  class="table table-bordered">
+  <tr>
+      {% csrf_token %}
+    <td>Name</td>
+    <td><label for="textfield3"></label>
+      <input type="text" name="textfield3" id="textfield3" class="form-control"required value="{{ data.Name }}"/></td>
+  </tr>
+  <tr>
+    <td>Gender</td>
+    <td><p>
+      <label>
+        <input type="radio" name="RadioGroup1" value="male" id="RadioGroup1_0" {% if data.gender == 'male' %}checked{% endif %}/>
+        Male</label>
+      <br />
+      <label>
+        <input type="radio" name="RadioGroup1" value="female" id="RadioGroup1_1" {% if data.gender == 'female' %}checked{% endif %} />
+        Female</label>
+      <br />
+    </p></td>
+  </tr>
+  <tr>
+    <td>Photo</td>
+    <td><label for="fileField"></label>
+        <img src="{{ data.photo }}" width="50px" height="50px" alt=""/>
+      <input type="file" name="fileField" id="fileField"  /></td>
+  </tr>
+  <tr>
+    <td>Email</td>
+    <td><label for="textfield"></label>
+      <input type="text" name="textfield" id="textfield" value="{{ data.email }}"class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>Age</td>
+    <td><label for="textfield2"></label>
+      <input type="text" name="textfield2" id="textfield2" value="{{ data.Age }}" class="form-control"required/></td>
+  </tr>
+  <tr>
+    <td>Phone</td>
+    <td><label for="textfield4"></label>
+      <input type="text" name="textfield4" id="textfield4" value="{{ data.phone }}" class="form-control"required /></td>
+  </tr>
+  <tr>
+    <td>Place</td>
+    <td><label for="textfield5"></label>
+      <input type="text" name="textfield5" id="textfield5" value="{{ data.place }}"class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>Post</td>
+    <td><label for="textfield6"></label>
+      <input type="text" name="textfield6" id="textfield6" value="{{ data.post }}"class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>Pin</td>
+    <td><label for="textfield7"></label>
+      <input type="text" name="textfield7" id="textfield7" value="{{ data.pin }}"class="form-control"required/></td>
+  </tr>
+  <tr>
+    <td>District</td>
+    <td><label for="textfield8"></label>
+      <input type="text" name="textfield8" id="textfield8" value="{{ data.district }}"class="form-control"required/></td>
+  </tr>
+ <tr>
+    <td>Specialization</td>
+     <td><select name="Specialization" required class="form-controll">
+         <option value="">--Choose Specialization--</option>
+
+                  <option value="Fungal infection">Fungal infection</option>
+                  <option value="1. Eczema 1677 ">1. Eczema 1677</option>
+                  <option value="2. Melanoma 15.75k ">2. Melanoma 15.75k</option>
+                  <option value="3 Atopic Dermatitis 1 25k ">3 Atopic Dermatitis 1 25k</option>
+                  <option value="Telederm9. Tinea Ringworm Candidiasis and other Fungal Infections - 1.7katology ">9. Tinea Ringworm Candidiasis and other Fungal Infections - 1.7k</option>
+                  <option value="10. Warts Molluscum and other Viral Infections - 2103 ">10. Warts Molluscum and other Viral Infections - 2103</option>
+                  <option value="Acne ">Acne</option>
+                  <option value="acquired_cold_urticaria ">acquired_cold_urticaria</option>
+                  <option value="Actinic_keratosis ">Actinic_keratosis</option>
+                  <option value="Alopecia ">Alopecia</option>
+                  <option value="Dandruff ">Dandruff</option>
+                  <option value="Allergy">Allergy</option>
+                  <option value="Hidradenitis_Suppurativa(HS) ">Hidradenitis_Suppurativa(HS)</option>
+                  <option value="Ichthyosis ">Ichthyosis</option>
+                  <option value="Leg_ulcer ">Leg_ulcer</option>
+                  <option value="Melasma(Pregnancy_Mask) ">Melasma(Pregnancy_Mask)</option>
+                  <option value="Pemphigus ">Pemphigus</option>
+                  <option value="Psoriasis ">Psoriasis</option>
+                  <option value="rosacea ">rosacea</option>
+                  <option value="Scalp ">Scalp</option>
+                  <option value="PsoriShingles(Herpes_Zoster)asis ">Shingles(Herpes_Zoster)</option>
+                  <option value="Skin_Cancer ">Skin_Cancer</option>
+                  <option value="Skin_tags ">Skin_tags</option>
+                  <option value="Vasculitis ">Vasculitis</option>
+                  <option value="Vitiligo ">PsorVitiligoiasis</option>
+                  <option value="GERD">GERD</option>
+                    <option valu=" Molluscum Contagiosum "> Molluscum Contagiosum </option>
+                  <option value="Vasculitis">Vasculitis</option>
+                  <option value="Impetigo">Impetigo</option>
+                 <option value="Psoriasis">Psoriasis</option>
+         <option value="    Dandruff">    Dandruff</option>
+     </select></td>
+
+  </tr>
+{#    <tr>#}
+{#    <td>Phone</td>#}
+{#    <td><label for="textfield8"></label>#}
+{#      <input type="text" name="phone" id="phone" /></td>#}
+{#  </tr>#}
+
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="submit" name="button" class="btn btn-success" id="button" value="update" /></td>
+  </tr>
+</table>
+</form>
+</body>
+{% endblock %}
+</html>

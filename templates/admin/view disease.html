@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'admin/aindex.html' %}
+{% block body %}
+<body>
+<form action="/myapp/view_disease_post/" method="post"><table class="pull-left">
+      {% csrf_token %}
+  <tr>
+    <td><input type="text" name="textfield" id="textfield" class="form-control" required /></td>
+    <td><input type="submit" name="button" id="button" value="Search" class="btn btn-success"/></td>
+  </tr>
+</table>
+  <table class="table table-bordered">
+    <tr>
+      <td>Slno</td>
+      <td>Name</td>
+      <td>Photo</td>
+      <td>Description</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+       {% for i in data %}
+
+    <tr>
+      <td>&nbsp;{{ forloop.counter }}</td>
+      <td>{{ i.Name }}&nbsp;</td>
+        <td>&nbsp;<img src="{{ i.photo }}" height="50px" width="50px" alt=""/></td>
+        <td>&nbsp;{{ i.Description }}</td>
+      <td><a href="/myapp/edit_disease/{{ i.id }}" class="btn btn-success">edit</a></td>
+      <td><a href="/myapp/delete_disease/{{ i.id }}" class="btn btn-danger">delete</a></td>
+    </tr>
+       {%  endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}
+</html>

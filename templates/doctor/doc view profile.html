@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'doctor/dindex.html' %}
+{% block body %}
+<body>
+<form action="" method="post" enctype="multipart/form-data"><table  class="table table-bordered">
+    {% csrf_token %}
+
+    <tr>
+{#    <td>Photo</td>#}
+    <td><img src="{{ data.photo }}" height="200px" width="200px" alt=""/></td>
+  </tr>
+  <tr style="color: white">
+    <th width="180px">Name</th>
+    <td style="color: white">{{ data.Name }}</td>
+  </tr>
+
+
+  <tr style="color: white">
+    <th>email</th>
+    <td>{{ data.email }}</td>
+  </tr>
+    <tr style="color: white">
+    <th>age</th>
+    <td>{{ data.Age }}</td>
+  </tr>
+    <tr style="color: white">
+    <th>place</th>
+    <td>{{ data.place }}</td>
+  </tr>
+    <tr style="color: white">
+    <th>post</th>
+    <td>{{ data.post }}</td>
+  </tr>
+    <tr style="color: white">
+    <th>Pin</th>
+    <td>{{ data.pin }}</td>
+  </tr>
+    <tr style="color: white">
+    <th>district</th>
+    <td>{{ data.district }}</td>
+  </tr>
+    <tr style="color: white">
+    <th>specialization</th>
+    <td>{{ data.Specialization }}</td>
+ </tr>
+    <tr style="color: white">
+    <th>Phone</th>
+    <td>{{ data.phone }}</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td><a href="/myapp/edit_profile/" class="btn btn-success">edit</a></td>
+  </tr>
+</table>
+</form>
+</body>
+{% endblock %}
+</html>

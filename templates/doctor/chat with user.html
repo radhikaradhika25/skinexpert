@@ -1,0 +1,173 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'doctor/dindex.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form action="/myapp/doc_view_patient_appoinment_post/" method="post">#}
+{#{% csrf_token %}#}
+{##}
+{#<table  class="pull-left">#}
+{#  <tr>#}
+{#    <th scope="col">From Date</th>#}
+{#    <th scope="col"><label for="textfield"  ></label>#}
+{#      <input type="Date" name="textfield" id="textfield" class="form-control"required /></th>#}
+{#    <th scope="col">To Date</th>#}
+{#    <th scope="col"><label for="textfield2"></label>#}
+{#      <input type="Date" name="textfield2" id="textfield2"  class="form-control"required/></th>#}
+{#    <th scope="col"><input type="submit" name="button" class="btn btn-success" id="button" value="Search" /></th>#}
+{#  </tr>#}
+{#</table>#}
+{#<br>#}
+{#<br>#}
+{#<br>#}
+{#<table  class="table table-bordered">#}
+{#  <tr>#}
+{#    <td>SI NO</td>#}
+{#    <td>Date</td>#}
+{#    <td>From Time</td>#}
+{#      <td>PatientInfo</td>#}
+{#      <td></td>#}
+{##}
+{#  </tr>#}
+{#              {% for i in data %}#}
+{##}
+{#  <tr>#}
+{#    <td width="50px">{{ forloop.counter }}&nbsp;</td>#}
+{#    <td>{{ i.SHEDULE.Date}}&nbsp;</td>#}
+{#    <td>{{ i.SHEDULE.Fromtime }}&nbsp;</td>#}
+{#    <td>{{ i.PATIENT.Name }} <br> {{ i.PATIENT.email }} <br> {{ i.PATIENT.Place }}</td>#}
+{##}
+{##}
+{#      <td width="50px"><a href="/myapp/chat1/{{ i.PATIENT.LOGIN.id }}" class="btn btn-success">Chat</a></td>#}
+{##}
+{#  </tr>#}
+{#         {%  endfor %}#}
+{#</table>#}
+{##}
+{##}
+{#</form>#}
+{#</body>#}
+{#{% endblock %}#}
+{#</html>#}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+
+<!-- Add custom styles for notification bar and badge -->
+<style>
+  .notification-bar {
+    display: none; /* Hidden by default */
+    background-color: #ff9800; /* Orange color */
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+  }
+
+  /* Red dot (badge) styles */
+  .new-message-badge {
+    background-color: red;
+    color: white;
+    font-size: 10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  /* Chat button styles */
+  .chat-button-container {
+    position: relative;
+  }
+</style>
+
+<script>
+  // Function to show notification bar
+  function showNotification() {
+    var notification = document.getElementById("notification-bar");
+    notification.style.display = "block";
+    setTimeout(function() {
+      notification.style.display = "none";
+    }, 5000); // Hide notification after 5 seconds
+  }
+
+  // Function to show red dot on the chat button
+  function showRedDot() {
+    var chatButton = document.getElementById("chat-button");
+    var redDot = document.createElement("span");
+    redDot.className = "new-message-badge"; // Add the red dot class
+    chatButton.appendChild(redDot);
+  }
+
+  // Simulate new message notification (You can replace this with actual event listener)
+  window.onload = function() {
+    // Simulating that there's a new message when the page loads
+    showNotification();
+    showRedDot(); // Show the red dot on chat button
+  };
+</script>
+
+</head>
+{% extends 'doctor/dindex.html' %}
+{% block body %}
+<body>
+
+<!-- Notification Bar -->
+<div id="notification-bar" class="notification-bar">
+  You have a new chat message! <a href="#" style="color: white;">Go to Chat</a>
+</div>
+
+<form action="/myapp/doc_view_patient_appoinment_post/" method="post">
+{% csrf_token %}
+
+{#<table class="pull-left">#}
+{#  <tr>#}
+{#    <th scope="col">From Date</th>#}
+{#    <th scope="col"><label for="textfield"></label>#}
+{#      <input type="Date" name="textfield" id="textfield" class="form-control" required /></th>#}
+{#    <th scope="col">To Date</th>#}
+{#    <th scope="col"><label for="textfield2"></label>#}
+{#      <input type="Date" name="textfield2" id="textfield2" class="form-control" required/></th>#}
+{#    <th scope="col"><input type="submit" name="button" class="btn btn-success" id="button" value="Search" /></th>#}
+{#  </tr>#}
+{#</table>#}
+<br><br><br>
+<table class="table table-bordered">
+  <tr style="color: white">
+    <td>SI NO</td>
+    <td>PatientInfo</td>
+      <td>chat</td>
+
+  </tr>
+  {% for i in data %}
+  <tr  style="color: white" >
+    <td width="50px">{{ forloop.counter }}&nbsp;</td>
+    <td>{{ i.PATIENT.Name }} <br> {{ i.PATIENT.email }} <br> {{ i.PATIENT.Place }}</td>
+    <td width="50px">
+      <!-- Chat Button with Red Dot -->
+      <div class="chat-button-container" id="chat-button">
+        <a href="/myapp/chat1/{{ i.PATIENT.LOGIN.id }}" class="btn btn-success">Chat</a>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+</form>
+
+</body>
+{% endblock %}
+</html>

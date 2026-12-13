@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f7f8f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #5b5b5b;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-spacing: 0;
+      border-collapse: collapse;
+    }
+
+    td {
+      padding: 10px;
+      vertical-align: middle;
+    }
+
+    td input[type="text"],
+    td input[type="file"],
+    td input[type="radio"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    td input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    td input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    td label {
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .radio-label {
+      display: inline-block;
+      margin-right: 20px;
+    }
+
+    .radio-label input {
+      width: auto;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    .form-row {
+      margin-bottom: 15px;
+    }
+
+    .form-header {
+      text-align: center;
+      font-size: 2rem;
+      color: #ff6b81;
+      margin-bottom: 30px;
+    }
+
+    .form-row input[type="text"] {
+      background-color: #f1f1f1;
+    }
+
+    .form-row input[type="file"] {
+      padding: 7px;
+    }
+
+    /* Add a subtle border to the form inputs */
+    td input[type="text"]:focus,
+    td input[type="file"]:focus {
+      outline: none;
+      border-color: #ff6b81;
+      box-shadow: 0 0 5px rgba(255, 107, 129, 0.4);
+    }
+
+    /* Add spacing to form buttons */
+    td input[type="submit"] {
+      margin-top: 20px;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="form-header">Register Here</h1>
+    <form action="/myapp/doc_register_post/" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <table class="table table-bordered">
+        <tr class="form-row" >
+          <td>Name</td>
+          <td><input type="text" name="textfield3" id="textfield3" placeholder="Enter your name" required /></td>
+        </tr>
+        <tr class="form-row">
+          <td>Gender</td>
+          <td>
+            <label class="radio-label">
+              <input type="radio" name="RadioGroup1" value="male" id="RadioGroup1_0" />Male
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="RadioGroup1" value="female" id="RadioGroup1_1" />Female
+            </label>
+          </td>
+        </tr>
+        <tr class="form-row">
+          <td>Photo</td>
+          <td><input type="file" name="fileField" id="fileField" required /></td>
+        </tr>
+        <tr class="form-row">
+          <td>Email</td>
+          <td><input type="text" name="textfield" id="textfield" placeholder="Enter your email" required /></td>
+        </tr>
+        <tr class="form-row">
+          <td>Age</td>
+          <td><input type="text" name="textfield2" id="textfield2" placeholder="Enter your age" required /></td>
+        </tr>
+        <tr class="form-row">
+          <td>Phone</td>
+          <td><input type="text" name="textfield4" id="textfield4" placeholder="Enter your phone number" required /></td>
+        </tr>
+        <tr class="form-row">
+          <td>Place</td>
+          <td><input type="text" name="textfield5" id="textfield5" placeholder="Enter your place" required /></td>
+        </tr>
+        <tr class="form-row">
+          <td>Post</td>
+          <td><input type="text" name="textfield6" id="textfield6" placeholder="Enter your post" required /></td>
+        </tr>
+        <tr class="form-row">
+          <td>Pin</td>
+          <td><input type="text" name="textfield7" id="textfield7" placeholder="Enter your pin code" required /></td>
+        </tr>
+        <tr class="form-row">
+          <td>District</td>
+          <td><input type="text" name="textfield8" id="textfield8" placeholder="Enter your district" required /></td>
+        </tr>
+          <tr class="from row">
+              <td>Specialization</td>
+
+              <td><select name="Specialization" required class="form-controll">
+
+                  <option value="">--Choose Specialization--</option>
+
+                  <option value="Fungal infection">Fungal infection</option>
+                  <option value="1. Eczema 1677 ">1. Eczema 1677</option>
+                  <option value="2. Melanoma 15.75k ">2. Melanoma 15.75k</option>
+                  <option value="3 Atopic dermatitis  1 25k ">3. Atopic Dermatitis - 1.25k</option>
+                  <option value="Telederm9. Tinea Ringworm Candidiasis and other Fungal Infections - 1.7katology ">9. Tinea Ringworm Candidiasis and other Fungal Infections - 1.7k</option>
+                  <option value="10. Warts Molluscum and other Viral Infections - 2103 ">10. Warts Molluscum and other Viral Infections - 2103</option>
+                  <option value="Acne ">Acne</option>
+                  <option value="acquired_cold_urticaria ">acquired_cold_urticaria</option>
+                  <option value="Actinic_keratosis ">Actinic_keratosis</option>
+                  <option value="Alopecia ">Alopecia</option>
+                  <option value="Dandruff ">Dandruff</option>
+                  <option value="Hidradenitis_Suppurativa(HS) ">Hidradenitis_Suppurativa(HS)</option>
+                  <option value="Ichthyosis ">Ichthyosis</option>
+                  <option value="Leg_ulcer ">Leg_ulcer</option>
+                  <option value="Melasma(Pregnancy_Mask) ">Melasma(Pregnancy_Mask)</option>
+                  <option value="Pemphigus ">Pemphigus</option>
+                  <option value="Psoriasis ">Psoriasis</option>
+                  <option value="rosacea ">rosacea</option>
+                  <option value="Scalp ">Scalp</option>
+                  <option value="PsoriShingles(Herpes_Zoster)asis ">Shingles(Herpes_Zoster)</option>
+                  <option value="Skin_Cancer ">Skin_Cancer</option>
+                  <option value="Skin_tags ">Skin_tags</option>
+                  <option value="Vasculitis ">Vasculitis</option>
+                  <option value="Vitiligo ">PsorVitiligoiasis</option>
+                  <option value="GERD">GERD</option>
+                  <option value="Impetigo">Impetigo</option>
+                  <option value="Psoriasis">Psoriasis</option>
+                  <option value="Vasculitis">Vasculitis</option>
+                  <option value="    Dandruff">    Dandruff</option>
+                  <option value=" Molluscum Contagiosum"> Molluscum Contagiosum </option>
+
+
+
+
+
+
+
+              </select> </td>
+          </tr>
+        <tr class="form-row">
+          <td>Password</td>
+          <td><input type="text" name="textfield9" id="textfield9" placeholder="Enter your password" required /></td>
+        </tr>
+        <tr class="form-row">
+          <td>Confirm Password</td>
+
+          <td><input type="text" name="textfield10" id="textfield10" placeholder="Confirm your password" required /></td>
+        </tr>
+        <tr>
+          <td>&nbsp;</td>
+          <td><input type="submit" name="button" id="button" value="Register" /></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</body>
+
+</html>

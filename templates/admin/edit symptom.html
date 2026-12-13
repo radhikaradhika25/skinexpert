@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'admin/aindex.html' %}
+{% block body %}
+<body>
+<form action="/myapp/edit_symptoms_post/" method="post"><table class="table table-bordered">
+      {% csrf_token %}
+<input type="hidden" name="id" value={{ data.id }}>
+  <tr>
+    <td>Disease</td>
+    <td><select name="select" id="select" class="form-control">
+        {% for i in data1 %}
+            <option value="{{ i.id }}" {% if i.data.DISEASE.id == i.id %} selected {% endif %}>{{ i.Name }}</option>
+        {% endfor %}
+    </select></td>
+  </tr>
+  <tr>
+    <td>Symptom</td>
+    <td><input type="text" name="textfield" id="textfield" value="{{ data.Symptom }}" class="form-control" required /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="submit" name="button" id="button" value="update"class="btn btn-success" /></td>
+  </tr>
+</table>
+</form>
+</body>
+{% endblock %}
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'doctor/dindex.html' %}
+{% block body %}<body>
+<form id="form1" name="form1" method="post" action="/myapp/doctor_view_disease_search/">
+{% csrf_token %}
+<table class="pull-left">
+
+  <tr>
+    <td>
+      <input type="text" name="textfield2" id="textfield" class="form-control"required/></td>
+    <td><input type="submit" name="textfield" id="textfield" class="btn btn-success" value="search" /></td>
+  </tr>
+
+</table>
+<table  class="table table-bordered">
+  <tr style="color: white">
+    <th width="37">SI NO</th>
+    <th width="37">Name</th>
+    <th width="36">Photo</th>
+    <th width="89">Description</th>
+  </tr>
+      {% for i in data %}
+  <tr style="color: white">
+    <td>&nbsp;{{ forloop.counter }}</td>
+    <td>{{ i.Name }}</td>
+    <td>&nbsp;<img src="{{ i.photo }}" height="50px" width="50px" alt=""/></td>
+    <td>&nbsp;{{ i.Description }}</td>
+  </tr>
+           {%  endfor %}
+
+</table>
+
+</form>
+</body>
+{% endblock %}
+</html>

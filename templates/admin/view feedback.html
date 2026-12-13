@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'admin/aindex.html' %}
+{% block body %}
+<body>
+<form action="/myapp/view_feedback_post/" method="post"><table class="pull-left">
+      {% csrf_token %}
+  <tr>
+    <td>From date</td>
+    <td><input type="date" name="textfield2" id="textfield2" class="form-control" required /></td>
+    <td>to date</td>
+    <td><input type="date" name="textfield" id="textfield" class="form-control" required /></td>
+    <td><input type="submit" name="button" id="button" value="Search"class="btn btn-success" /></td>
+  </tr>
+</table>
+  <table class="table table-bordered">
+    <tr>
+      <td>Sl no</td>
+      <td>Date</td>
+      <td>Name</td>
+      <td>Feedback</td>
+    </tr>
+        {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}&nbsp;</td>
+      <td>&nbsp;{{ i.Date }}</td>
+      <td>{{ i.PATIENT.Name }}&nbsp;</td>
+      <td>{{ i.Feedback }}&nbsp;</td>
+    </tr>
+       {%  endfor %}
+  </table>
+</form>
+
+</body>
+{% endblock %}
+</html>
